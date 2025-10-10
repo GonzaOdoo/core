@@ -670,7 +670,7 @@ class Routes:
                             ], limit=1)
                             xml_byte = json_data['bytes']
                             xml_byte = json_data['bytes'].decode("utf-8")
-                            xml_byte = xml_byte.replace('&', '&amp;')
+                            # xml_byte = xml_byte.replace('&', '&amp;')
                             xml_byte = xml_byte.encode('utf-8')
                             xml_attachment = env_registry['ir.attachment'].sudo().create({
                                 'name': account_move.name + str('.xml'),
@@ -1160,7 +1160,7 @@ class Routes:
                                     body=_(
                                         """El servicio de firma solicitado falló. \n %s \n
                                             Numero de CDC para consulta: %s \n
-                                        """ % (error['descRetornoInvoiCy'], cdc) ),
+                                        """ % (error['descRetornoInvoiCy'].replace('invoicy', 'xmarts'), cdc) ),
                                     body_is_html=True,
                                     message_type='comment',
                                     subtype_xmlid='mail.mt_comment')
