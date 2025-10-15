@@ -1164,8 +1164,8 @@ class Routes:
                                     body_is_html=True,
                                     message_type='comment',
                                     subtype_xmlid='mail.mt_comment')
-                            else:
-                                account_move.consult_invoice_statur()
+                            # else:
+                            #     account_move.consult_invoice_statur()
                             
                         if json_data['description']['type'] == 'NRP':
                             stock_picking = env_registry['stock.picking'].sudo().search([
